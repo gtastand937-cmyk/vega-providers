@@ -7,6 +7,7 @@ import {
   Stream,
   TextTracks,
 } from "./types";
+import { toValidEpisode, toValidSeason } from "./tracking";
 
 export type NetMirrorOtt = "" | "pv" | "hs";
 
@@ -1676,6 +1677,50 @@ export const netMirrorGetPosts = async ({
   }
 };
 
+const isInvalidSessionBody = (body: any): boolean => {
+  if (!body || typeof body !== "object") return false;
+  const errorText = typeof body.error === "string" ? body.error : "";
+  return /invalid\s+user|session\s+expired/i.test(errorText);
+};
+
+const refreshNetMirrorSessionCookie = async (
+  providerContext: ProviderContext,
+  baseUrl: string,
+  prefix: NetMirrorOtt
+): Promise<string | undefined> => {
+  if (providerContext.kvStore) {
+    try {
+      await providerContext.kvStore.delete("t_hash_t");
+      await providerContext.kvStore.delete("t_hash_t_data");
+    } catch {}
+  }
+  const freshToken = await unlockSharedSession(providerContext, baseUrl);
+  if (!freshToken || freshToken.includes("::99")) return undefined;
+  return `t_hash_t=${freshToken}; hd=on; ott=${
+    prefix === "hs" ? "dp" : prefix === "pv" ? "pv" : "nf"
+  }`;
+};
+
+function readTitleResponse(response: any, section: "details" | "episodes") {
+  if (!response || response.status < 200 || response.status >= 300) {
+    const reason = response?.status ? `HTTP ${response.status}` : "no response";
+    throw new Error(`NetMirror could not load ${section} (${reason}).`);
+  }
+  if (isCloudflareChallenge(response)) {
+    throw new Error(`NetMirror requires verification to load ${section}.`);
+  }
+  const body = parseJsonBody(response.data);
+  if (isInvalidSessionBody(body)) {
+    throw new Error(
+      `NetMirror session is invalid or expired. Verify NetMirror or update t_hash_t in Provider Settings.`
+    );
+  }
+  if (!body || body.success === false || body.error) {
+    throw new Error(`NetMirror returned invalid ${section}.`);
+  }
+  return parseJsonBody(body.data) ?? body;
+}
+
 export const netMirrorGetMeta = async ({
   link,
   prefix: defaultPrefix,
@@ -1728,72 +1773,86 @@ export const netMirrorGetMeta = async ({
   let type = "movie";
   const linkList: Link[] = [];
 
-  try {
-    const { response: res } = await netMirrorRequest(providerContext, {
+  let { response: res, baseUrl: effectiveBaseUrl } = await netMirrorRequest(
+    providerContext,
+    {
       method: "get",
       baseUrl,
       path: `/mobile/${prefixPath}post.php?id=${id}&t=${t}`,
       cookieStr: cookies,
       allowCloudflarePrompt: true,
-    });
-    const data =
-      res && res.status >= 200 && res.status < 300 && !isCloudflareChallenge(res)
-        ? parseJsonBody(res.data)
-        : null;
-
-    if (data) {
-      title = data.title || title;
-      synopsis = data.desc || "";
-      if (data.year) tags.push(String(data.year));
-      if (typeof data.genre === "string") {
-        data.genre.split(",").forEach((g: string) => {
-          const trimmed = g.trim();
-          if (trimmed) tags.push(trimmed);
-        });
-      }
-      if (typeof data.match === "string" && data.match.includes("IMDb")) {
-        tags.push(data.match);
-      }
-      if (typeof data.cast === "string") {
-        cast = data.cast.split(",").map((c: string) => c.trim()).filter(Boolean);
-      }
-
-      if (Array.isArray(data.season) && data.season.length > 0) {
-        type = "series";
-        data.season.forEach((s: any) => {
-          const sNum = String(s.s || s.name || "1").replace(/[^0-9]/g, "") || "1";
-          linkList.push({
-            title: `Season ${s.s || s.name || "1"}`,
-            episodesLink: `${s.id}|${id}|${prefix}|${encodeURIComponent(title)}|${sNum}`,
-          });
-        });
-      } else if (Array.isArray(data.episodes) && data.episodes.length > 0) {
-        type = "series";
-        linkList.push({
-          title: "Season 1",
-          episodesLink: `${id}|${id}|${prefix}|${encodeURIComponent(title)}|1`,
-        });
-      } else {
-        type = "movie";
-        linkList.push({
-          title: title || "Movie",
-          directLinks: [
-            {
-              title: title || "Movie",
-              link: `${id}|${prefix}|${encodeURIComponent(title)}`,
-              type: "movie",
-            },
-          ],
-        });
-      }
     }
-  } catch (err) {
-    console.error(`netMirrorGetMeta post.php error [${prefix}]:`, err);
+  );
+  if (isInvalidSessionBody(parseJsonBody(res?.data))) {
+    const freshCookies = await refreshNetMirrorSessionCookie(
+      providerContext,
+      effectiveBaseUrl,
+      prefix
+    );
+    if (freshCookies) {
+      ({ response: res } = await netMirrorRequest(providerContext, {
+        method: "get",
+        baseUrl: effectiveBaseUrl,
+        path: `/mobile/${prefixPath}post.php?id=${id}&t=${t}`,
+        cookieStr: freshCookies,
+        allowCloudflarePrompt: false,
+      }));
+    }
+  }
+  const data = readTitleResponse(res, "details");
+  const validSeasons = Array.isArray(data.season)
+    ? data.season.filter((s: any) => s && typeof s === "object" && Boolean(s.id))
+    : [];
+  const validEpisodes = Array.isArray(data.episodes)
+    ? data.episodes.filter((ep: any) => ep && typeof ep === "object" && Boolean(ep.id))
+    : [];
+  const isExplicitMovie =
+    typeof data.type === "string" && /^(m|movie)$/i.test(data.type.trim());
+  const isSelfMoviePlaceholder =
+    validEpisodes.length === 1 &&
+    String(validEpisodes[0].id) === String(id) &&
+    !validEpisodes[0].ep;
+
+  if (!data.title && !data.desc && validSeasons.length === 0 && validEpisodes.length === 0) {
+    throw new Error("NetMirror returned empty title details.");
   }
 
+  title = data.title || title;
+  synopsis = data.desc || "";
+  if (data.year) tags.push(String(data.year));
+  if (typeof data.genre === "string") {
+    data.genre.split(",").forEach((g: string) => {
+      const trimmed = g.trim();
+      if (trimmed) tags.push(trimmed);
+    });
+  }
+  if (typeof data.match === "string" && data.match.includes("IMDb")) {
+    tags.push(data.match);
+  }
+  if (typeof data.cast === "string") {
+    cast = data.cast.split(",").map((c: string) => c.trim()).filter(Boolean);
+  }
 
-
-  if (linkList.length === 0) {
+  if (validSeasons.length > 0) {
+    type = "series";
+    validSeasons.forEach((s: any) => {
+      const sNum = String(s.s || s.name || "1").replace(/[^0-9]/g, "") || "1";
+      const seasonNumber = toValidSeason(sNum);
+      linkList.push({
+        ...(seasonNumber !== undefined ? { seasonNumber } : {}),
+        title: `Season ${s.s || s.name || "1"}`,
+        episodesLink: `${s.id}|${id}|${prefix}|${encodeURIComponent(title)}|${sNum}`,
+      });
+    });
+  } else if (!isExplicitMovie && !isSelfMoviePlaceholder && validEpisodes.length > 0) {
+    type = "series";
+    linkList.push({
+      seasonNumber: 1,
+      title: "Season 1",
+      episodesLink: `${id}|${id}|${prefix}|${encodeURIComponent(title)}|1`,
+    });
+  } else {
+    type = "movie";
     linkList.push({
       title: title || "Movie",
       directLinks: [
@@ -1876,14 +1935,34 @@ export const netMirrorGetEpisodes = async ({
         allowCloudflarePrompt: page === 1,
       });
       effectiveBaseUrl = reqResult.baseUrl;
-      const res = reqResult.response;
-      const data =
-        res && res.status >= 200 && res.status < 300 && !isCloudflareChallenge(res)
-          ? parseJsonBody<{ episodes?: any[]; nextPageShow?: number }>(res.data)
-          : null;
+      let episodeResponse = reqResult.response;
+      if (page === 1 && isInvalidSessionBody(parseJsonBody(episodeResponse?.data))) {
+        const freshCookies = await refreshNetMirrorSessionCookie(
+          providerContext,
+          effectiveBaseUrl,
+          prefix
+        );
+        if (freshCookies) {
+          episodeResponse = (
+            await netMirrorRequest(providerContext, {
+              method: "get",
+              baseUrl: effectiveBaseUrl,
+              path: `/mobile/${prefixPath}episodes.php?s=${sid}&series=${seriesId}&t=${t}&page=${page}`,
+              cookieStr: freshCookies,
+              signal,
+              allowCloudflarePrompt: false,
+            })
+          ).response;
+        }
+      }
+      const data = readTitleResponse(episodeResponse, "episodes");
+      if (!Array.isArray(data.episodes)) {
+        throw new Error("NetMirror returned invalid episodes.");
+      }
 
-      if (Array.isArray(data?.episodes) && data.episodes.length > 0) {
+      if (data.episodes.length > 0) {
         data.episodes.forEach((episode: any) => {
+          if (!episode || typeof episode !== "object" || !episode.id) return;
           const epNum =
             String(episode?.ep || "").replace(/[^0-9]/g, "").trim() ||
             `${episodeList.length + 1}`;
@@ -1893,7 +1972,11 @@ export const netMirrorGetEpisodes = async ({
           const epTitle = episode?.t
             ? `Episode ${epNum}: ${episode.t}`
             : `Episode ${epNum}`;
+          const validSeason = toValidSeason(sNum);
+          const validEpisode = toValidEpisode(episode?.ep != null ? epNum : undefined);
           episodeList.push({
+            ...(validSeason !== undefined ? { seasonNumber: validSeason } : {}),
+            ...(validEpisode !== undefined ? { episodeNumber: validEpisode } : {}),
             title: epTitle,
             link: `${episode?.id}|${prefix}|${encodeURIComponent(seriesTitle)}|${sNum}|${epNum}`,
             description: episode?.ep_desc || undefined,
@@ -1909,16 +1992,10 @@ export const netMirrorGetEpisodes = async ({
         hasMorePages = false;
       }
     } catch (err) {
+      if (signal?.aborted || episodeList.length === 0) throw err;
       console.error(`netMirrorGetEpisodes error [${prefix}]:`, err);
       break;
     }
-  }
-
-  if (episodeList.length === 0 && sid) {
-    episodeList.push({
-      title: "Episode 1",
-      link: `${sid}|${prefix}|${encodeURIComponent(seriesTitle)}|${seasonNumber}|1`,
-    });
   }
 
   return episodeList;

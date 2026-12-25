@@ -1,14 +1,14 @@
 [
   {
     "type": "source",
-    "name": "gtastand937-cmyk",
+    "name": "Zenda-Cross",
     "disabled": true
   },
   {
     "display_name": "VMovies",
     "value": "vega",
-    "version": "2.52",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/vega.png",
+    "version": "2.54",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/vega.png",
     "type": "global",
     "disabled": false,
     "hasSettings": true
@@ -16,8 +16,8 @@
   {
     "display_name": "MultiStream",
     "value": "autoEmbed",
-    "version": "3.12",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/autoEmbed.png",
+    "version": "3.13",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/autoEmbed.png",
     "type": "global",
     "disabled": false,
     "hasSettings": true
@@ -25,8 +25,8 @@
   {
     "display_name": "CNCVerse",
     "value": "cncverse",
-    "version": "1.9",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/cncverse.png",
+    "version": "1.10",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/cncverse.png",
     "type": "global",
     "disabled": false,
     "hasSettings": true
@@ -34,8 +34,8 @@
   {
     "display_name": "MoviesDrive",
     "value": "drive",
-    "version": "2.30",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/drive.png",
+    "version": "2.32",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/drive.png",
     "type": "global",
     "disabled": false,
     "hasSettings": true
@@ -44,15 +44,15 @@
     "display_name": "MultiMovies",
     "value": "multi",
     "version": "1.5",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/multi.png",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/multi.png",
     "type": "global",
     "disabled": true
   },
   {
     "display_name": "4khdHub",
     "value": "4khdhub",
-    "version": "2.21",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/4khdhub.png",
+    "version": "2.22",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/4khdhub.png",
     "type": "global",
     "disabled": false,
     "hasSettings": true
@@ -60,8 +60,8 @@
   {
     "display_name": "Cinewood",
     "value": "1cinevood",
-    "version": "1.38",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/1cinevood.png",
+    "version": "1.39",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/1cinevood.png",
     "type": "global",
     "disabled": false,
     "hasSettings": true
@@ -70,15 +70,15 @@
     "display_name": "World4uFree",
     "value": "world4u",
     "version": "1.8",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/world4u.png",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/world4u.png",
     "type": "global",
     "disabled": true
   },
   {
     "display_name": "KatMoviesHd",
     "value": "katmovies",
-    "version": "1.40",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/katmovies.png",
+    "version": "1.41",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/katmovies.png",
     "type": "global",
     "disabled": false,
     "hasSettings": true
@@ -86,16 +86,16 @@
   {
     "display_name": "MoviesMod",
     "value": "mod",
-    "version": "2.14",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/mod.png",
+    "version": "2.16",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/mod.png",
     "type": "global",
     "disabled": false
   },
   {
     "display_name": "UHDMovies",
     "value": "uhd",
-    "version": "2.2",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/uhd.webp",
+    "version": "2.4",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/uhd.webp",
     "type": "global",
     "disabled": false
   },
@@ -127,7 +127,7 @@
   {
     "display_name": "MovieBox App",
     "value": "movieBox",
-    "version": "2.5",
+    "version": "2.6",
     "icon": "",
     "type": "global",
     "disabled": true
@@ -135,25 +135,25 @@
   {
     "display_name": "MovieBox Web",
     "value": "movieBoxWeb",
-    "version": "2.15",
+    "version": "2.17",
     "hasSettings": true,
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/movieBoxWeb.png",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/movieBoxWeb.png",
     "type": "global",
     "disabled": false
   },
   {
     "display_name": "GokuHD",
     "value": "gokuHD",
-    "version": "1.7",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/gokuHD.png",
+    "version": "1.8",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/gokuHD.png",
     "type": "global",
     "disabled": false
   },
   {
     "display_name": "DramaCool",
     "value": "dramacool",
-    "version": "1.4",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/dramacool.png",
+    "version": "1.5",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/dramacool.png",
     "type": "global",
     "disabled": false
   },
@@ -169,8 +169,8 @@
   {
     "display_name": "EonMovies",
     "value": "eonMovies",
-    "version": "1.18",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/eonMovies.png",
+    "version": "1.19",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/eonMovies.png",
     "type": "global",
     "disabled": false,
     "hasSettings": true
@@ -178,8 +178,8 @@
   {
     "display_name": "Movies4U",
     "value": "movies4u",
-    "version": "1.33",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/movies4u.png",
+    "version": "1.34",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/movies4u.png",
     "type": "global",
     "disabled": false,
     "hasSettings": true
@@ -187,8 +187,8 @@
   {
     "display_name": "KmMovies",
     "value": "kmMovies",
-    "version": "2.35",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/kmMovies.png",
+    "version": "2.36",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/kmMovies.png",
     "type": "global",
     "disabled": true,
     "hasSettings": true
@@ -196,8 +196,8 @@
   {
     "display_name": "Zeefliz",
     "value": "zeefliz",
-    "version": "1.41",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/zeefliz.jpg",
+    "version": "1.42",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/zeefliz.jpg",
     "type": "global",
     "disabled": false,
     "hasSettings": true
@@ -222,8 +222,8 @@
   {
     "display_name": "NetflixMirror",
     "value": "netflixMirror",
-    "version": "2.13",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/netflixMirror.webp",
+    "version": "2.17",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/netflixMirror.webp",
     "type": "global",
     "disabled": false,
     "hasSettings": true
@@ -231,8 +231,8 @@
   {
     "display_name": "PrimeMirror",
     "value": "primeMirror",
-    "version": "2.12",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/primeMirror.webp",
+    "version": "2.16",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/primeMirror.webp",
     "type": "global",
     "disabled": false,
     "hasSettings": true
@@ -240,8 +240,8 @@
   {
     "display_name": "DisneyMirror",
     "value": "disneyMirror",
-    "version": "2.4",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/disneyMirror.webp",
+    "version": "2.8",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/disneyMirror.webp",
     "type": "global",
     "disabled": false,
     "hasSettings": true
@@ -249,8 +249,8 @@
   {
     "display_name": "HdHub4u",
     "value": "hdhub4u",
-    "version": "2.30",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/hdhub4u.png",
+    "version": "2.31",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/hdhub4u.png",
     "type": "global",
     "disabled": false,
     "hasSettings": true
@@ -291,15 +291,15 @@
     "display_name": "MoviezWap",
     "value": "moviezwap",
     "version": "1.4",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/moviezwap.png",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/moviezwap.png",
     "type": "india",
     "disabled": false
   },
   {
     "display_name": "ShowBox",
     "value": "showbox",
-    "version": "1.8",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/showbox.png",
+    "version": "1.9",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/showbox.png",
     "type": "english",
     "hasSettings": true,
     "disabled": false
@@ -331,7 +331,7 @@
   {
     "display_name": "HiAnime",
     "value": "hiAnime",
-    "version": "1.2",
+    "version": "1.3",
     "icon": "",
     "type": "english",
     "disabled": true
@@ -339,7 +339,7 @@
   {
     "display_name": "Animetsu",
     "value": "animetsu",
-    "version": "1.10",
+    "version": "1.11",
     "icon": "",
     "type": "english",
     "disabled": true
@@ -355,8 +355,8 @@
   {
     "display_name": "KissKh",
     "value": "kissKh",
-    "version": "1.5",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/kissKh.png",
+    "version": "1.6",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/kissKh.png",
     "type": "english",
     "disabled": false
   },
@@ -371,8 +371,8 @@
   {
     "display_name": "RogMovies",
     "value": "luxMovies",
-    "version": "2.37",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/luxMovies.png",
+    "version": "2.38",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/luxMovies.png",
     "type": "india",
     "disabled": false,
     "hasSettings": true
@@ -380,8 +380,8 @@
   {
     "display_name": "TopMovies",
     "value": "topmovies",
-    "version": "1.18",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/topmovies.png",
+    "version": "1.20",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/topmovies.png",
     "type": "india",
     "disabled": false,
     "hasSettings": true
@@ -407,7 +407,7 @@
     "display_name": "Joya9tv",
     "value": "Joya9tv",
     "version": "1.20",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/Joya9tv.png",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/Joya9tv.png",
     "type": "india",
     "disabled": true,
     "hasSettings": true
@@ -423,8 +423,8 @@
   {
     "display_name": "Torrentio",
     "value": "torrentio",
-    "version": "1.21",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/torrentio.png",
+    "version": "1.22",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/torrentio.png",
     "type": "global",
     "disabled": false,
     "hasSettings": true
@@ -432,32 +432,39 @@
   {
     "display_name": "CineFreak",
     "value": "cinefreak",
-    "version": "1.99",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/cinefreak.png",
+    "version": "1.100",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/cinefreak.png",
     "type": "global",
     "hasSettings": true,
     "disabled": true
   },
   {
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/anikoto.png",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/anikoto.png",
     "display_name": "Anikoto",
     "value": "anikoto",
-    "version": "2.3",
+    "version": "2.4",
     "type": "anime",
     "disabled": false
   },
   {
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/kickAssAnime.png",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/kickAssAnime.png",
     "display_name": "KickAssAnime",
     "value": "kickAssAnime",
-    "version": "1.6",
+    "version": "1.7",
     "type": "anime",
     "disabled": false
   },
   {
     "display_name": "AnimeSub+",
     "value": "animesub",
-    "version": "1.8",
+    "version": "2.0",
+    "linkIdentity": {
+      "titleField": "malId",
+      "titlePrefix": "mal:",
+      "episodeField": "kitsuId",
+      "episodePrefix": "kitsu:",
+      "seriesSeparator": ":"
+    },
     "icon": "https://animesub.duckdns.org/assets/logo.png",
     "type": "anime",
     "disabled": false,
@@ -466,24 +473,24 @@
   {
     "display_name": "Everything",
     "value": "everything",
-    "version": "1.6",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/everything.png",
+    "version": "1.7",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/everything.png",
     "type": "global",
     "disabled": true
   },
   {
     "display_name": "Castle TV",
     "value": "castle",
-    "version": "1.2",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/castle.png",
+    "version": "1.3",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/castle.png",
     "type": "global",
     "disabled": false
   },
   {
     "display_name": "AnimeSalt",
     "value": "animesalt",
-    "version": "1.3",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/animesalt.png",
+    "version": "1.4",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/animesalt.png",
     "type": "anime",
     "disabled": false,
     "hasSettings": true
@@ -491,8 +498,8 @@
   {
     "display_name": "AnimeWorld",
     "value": "animeworld",
-    "version": "1.0",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/animeworld.png",
+    "version": "1.1",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/animeworld.png",
     "type": "anime",
     "disabled": false,
     "hasSettings": true
@@ -500,16 +507,16 @@
   {
     "display_name": "MovieLinkBD",
     "value": "movielinkdb",
-    "version": "1.02",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/movielinkdb.png",
+    "version": "1.04",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/movielinkdb.png",
     "type": "india",
     "disabled": false
   },
   {
     "display_name": "MX Player",
     "value": "mxplayer",
-    "version": "1.3",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/mxplayer.png",
+    "version": "1.4",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/mxplayer.png",
     "type": "india",
     "disabled": false
   },
@@ -517,7 +524,7 @@
     "display_name": "YouTube",
     "value": "youtube",
     "version": "1.4",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/youtube.png",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/youtube.png",
     "type": "global",
     "disabled": false,
     "hasSettings": true
@@ -525,8 +532,8 @@
   {
     "display_name": "Kartoons",
     "value": "kartoons",
-    "version": "1.11",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/kartoons.png",
+    "version": "1.12",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/kartoons.png",
     "type": "anime",
     "disabled": false,
     "hasSettings": true
@@ -534,8 +541,8 @@
   {
     "display_name": "1Flex",
     "value": "1flex",
-    "version": "1.1.1",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/1flex.png",
+    "version": "1.1.3",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/1flex.png",
     "type": "global",
     "disabled": false
   },
@@ -543,7 +550,7 @@
     "display_name": "Internet Archive",
     "value": "internetArchive",
     "version": "1.2",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/internetArchive.png",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/internetArchive.png",
     "type": "global",
     "disabled": false,
     "hasSettings": true,
@@ -552,8 +559,8 @@
   {
     "display_name": "Rareanimes",
     "value": "rareanimes",
-    "version": "1.1",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/rareanimes.png",
+    "version": "1.2",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/rareanimes.png",
     "type": "india",
     "disabled": false,
     "moduleVersionHeader": true
@@ -562,7 +569,7 @@
     "display_name": "DurbinLive",
     "value": "durbinLive",
     "version": "1.4",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/durbinLive-square.jpg",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/durbinLive-square.jpg",
     "type": "global",
     "disabled": true,
     "moduleVersionHeader": true
@@ -571,7 +578,7 @@
     "display_name": "LiveTG TV",
     "value": "liveTgTv",
     "version": "1.6",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/liveTgTv.jpg",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/liveTgTv.jpg",
     "type": "global",
     "disabled": true,
     "moduleVersionHeader": true
@@ -579,8 +586,8 @@
   {
     "display_name": "AniDream",
     "value": "aniDream",
-    "version": "1.5",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/aniDream.png",
+    "version": "1.7",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/aniDream.png",
     "type": "anime",
     "disabled": false,
     "moduleVersionHeader": true
@@ -588,8 +595,8 @@
   {
     "display_name": "ExtraFlix",
     "value": "extraflix",
-    "version": "1.0",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/extraflix.png",
+    "version": "1.1",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/extraflix.png",
     "type": "global",
     "disabled": false,
     "moduleVersionHeader": true
@@ -597,8 +604,8 @@
   {
     "display_name": "Kartoons2",
     "value": "kartoons2",
-    "version": "1.01",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/kartoons.png",
+    "version": "1.02",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/kartoons.png",
     "type": "anime",
     "disabled": false
   },
@@ -606,8 +613,17 @@
     "display_name": "Live TV",
     "value": "liveTv",
     "version": "1.1",
-    "icon": "https://cdn.jsdelivr.net/gh/gtastand937-cmyk/vega-providers@main/assets/liveTv.png",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/liveTv.png",
     "type": "global",
+    "disabled": false,
+    "moduleVersionHeader": true
+  },
+  {
+    "display_name": "PirateXPlay",
+    "value": "piratexplay",
+    "version": "1.0",
+    "icon": "https://cdn.jsdelivr.net/gh/Zenda-Cross/vega-providers@main/assets/piratexplay.png",
+    "type": "anime",
     "disabled": false,
     "moduleVersionHeader": true
   }
