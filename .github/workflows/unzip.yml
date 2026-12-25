@@ -8,11 +8,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          unzip -o vega-providers-ready.zip
-          rm vega-providers-ready.zip
-      - run: |
+          unzip -q vega-providers-main.zip -d /tmp/z
+          rm -rf /tmp/z/*/.github /tmp/z/*/providers/xhamster /tmp/z/*/dist/xhamster
+          cp -a /tmp/z/*/. .
+          rm vega-providers-main.zip
           git config user.name "bot"
           git config user.email "bot@users.noreply.github.com"
           git add -A
-          git commit -m "Add provider files"
+          git commit -m "Update providers"
           git push
